@@ -4,16 +4,24 @@ My skills for Claude Code and Codex.
 
 ## Install all skills
 
-Paste this into a terminal:
+Copy this and paste it into Claude Code, Codex or another coding agent:
+
+```
+Install all skills from the private GitHub repo profess/marks-skills for me.
+
+1. Check that `gh auth status` works. If not, stop and ask me to run `gh auth login`.
+2. If ~/marks-skills doesn't exist, run `gh repo clone profess/marks-skills ~/marks-skills`.
+   If it does, run `git -C ~/marks-skills pull --ff-only`.
+3. Run `~/marks-skills/sync.sh install`. It copies the skills to ~/.claude/skills and ~/.codex/skills.
+4. If it says that some skills differ, show me which ones and what differs. Use
+   `~/marks-skills/sync.sh install --force` only after I say yes, because it overwrites them.
+5. Tell me which skills are installed, and that I need to open a new session to use them.
+```
+
+Or do it yourself in a terminal:
 
 ```
 gh repo clone profess/marks-skills ~/marks-skills && ~/marks-skills/sync.sh install
-```
-
-Or paste this into Claude Code or Codex:
-
-```
-Install my skills: run `gh repo clone profess/marks-skills ~/marks-skills && ~/marks-skills/sync.sh install`. If it says that some skills differ, show me which ones and ask before you use --force.
 ```
 
 Then open a new session. The skills go into `~/.claude/skills` and `~/.codex/skills`.
