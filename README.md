@@ -1,21 +1,22 @@
 # marks-skills
 
-My skills for Claude Code and Codex.
+My skills and agents for Claude Code and Codex.
 
 ## Install all skills
 
 Copy this and paste it into Claude Code, Codex or another coding agent:
 
 ```
-Install all skills from https://github.com/profess/marks-skills for me.
+Install all skills and agents from https://github.com/profess/marks-skills for me.
 
 1. If ~/marks-skills doesn't exist, run
    `git clone https://github.com/profess/marks-skills.git ~/marks-skills`.
    If it does, run `git -C ~/marks-skills pull --ff-only`.
-2. Run `~/marks-skills/sync.sh install`. It copies the skills to ~/.claude/skills and ~/.codex/skills.
-3. If it says that some skills differ, show me which ones and what differs. Use
+2. Run `~/marks-skills/sync.sh install`. It copies them to the folders
+   skills/ and agents/ in ~/.claude and ~/.codex.
+3. If it says that some differ, show me which ones and what differs. Use
    `~/marks-skills/sync.sh install --force` only after I say yes, because it overwrites them.
-4. Tell me which skills are installed, and that I need to open a new session to use them.
+4. Tell me which skills and agents are installed, and that I need to open a new session to use them.
 ```
 
 Or do it yourself in a terminal:
@@ -24,7 +25,8 @@ Or do it yourself in a terminal:
 git clone https://github.com/profess/marks-skills.git ~/marks-skills && ~/marks-skills/sync.sh install
 ```
 
-Then open a new session. The skills go into `~/.claude/skills` and `~/.codex/skills`.
+Then open a new session. Everything goes into the folders `skills` and `agents` in
+`~/.claude` and `~/.codex`.
 
 To get the newest version later:
 
@@ -32,27 +34,28 @@ To get the newest version later:
 git -C ~/marks-skills pull && ~/marks-skills/sync.sh install --force
 ```
 
-`--force` overwrites skills that differ from the repo. Save your own changes first, as below.
+`--force` overwrites what differs from the repo. Save your own changes first, as below.
 
 ## Save changes
 
-After changing or adding a skill, in the folder of this repo:
+After changing or adding a skill or agent, in the folder of this repo:
 
 ```
 ./sync.sh save
 git add -A && git commit -m "Update skills" && git push
 ```
 
-`install` stops before it overwrites a skill that differs from the repo.
-To delete a skill, delete it on the computer and in the repo.
+`install` stops before it overwrites something that differs from the repo.
+To delete a skill or agent, delete it on the computer and in the repo.
 
 ## Folders
 
 - `shared/`: the same for both apps
 - `claude/`: only for Claude Code, or its own version
 - `codex/`: only for Codex, or its own version
+- `agents/`: the agents, in a folder for each app
 
-`sync.sh save` sorts the skills into these.
+`sync.sh save` sorts everything into these.
 
 ## Skills
 
@@ -78,6 +81,13 @@ To delete a skill, delete it on the computer and in the repo.
 **Reply style**
 - `i-have-adhd`: answers shaped for ADHD
 - `caveman`: very short answers
+
+## Agents
+
+Read-only helpers that review with fresh eyes. Ask for one by name.
+
+- `code-critic`: reviews code or a plan, using the skill `code-critique`
+- `unit-test-auditor`: finds weak or needless tests, using the skill `unit-test-audit`
 
 ## Made by others
 

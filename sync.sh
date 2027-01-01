@@ -1,10 +1,12 @@
 #!/bin/bash
-# Copies skills between this repo and the folders where Claude Code and Codex look for them.
+# Copies skills and agents between this repo and the folders where Claude Code and Codex look for them.
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")" && pwd)
 claude="$HOME/.claude/skills"
 codex="$HOME/.codex/skills"
+claude_agents="$HOME/.claude/agents"
+codex_agents="$HOME/.codex/agents"
 
 usage() {
   echo "usage: ./sync.sh save               computer -> repo"
@@ -28,6 +30,14 @@ names() {
   done
 }
 
+# An agent is one file: .md for Claude Code, .toml for Codex. Calls "$1 <file> <same file in $3>".
+each_agent() {
+  local file
+  for file in "$2"/*.md "$2"/*.toml; do
+    if [ -f "$file" ]; then "$1" "$file" "$3/$(basename "$file")"; fi
+  done
+}
+
 # The same for both apps: shared/. Otherwise each app's version goes in its own folder.
 save() {
   local name
@@ -40,11 +50,13 @@ save() {
       if [ -d "$codex/$name" ]; then copy "$codex/$name" "$repo/codex/$name"; fi
     fi
   done
+  each_agent copy "$claude_agents" "$repo/agents/claude"
+  each_agent copy "$codex_agents" "$repo/agents/codex"
   git -C "$repo" status --short
   echo "Saved. Look at the changes, then commit and push."
 }
 
-# Calls "$1 <folder in the repo> <folder on the computer>" for every skill.
+# Calls "$1 <place in the repo> <place on the computer>" for every skill and agent.
 each() {
   local name
   for name in $(names "$repo/shared"); do
@@ -53,6 +65,8 @@ each() {
   done
   for name in $(names "$repo/claude"); do "$1" "$repo/claude/$name" "$claude/$name"; done
   for name in $(names "$repo/codex"); do "$1" "$repo/codex/$name" "$codex/$name"; done
+  each_agent "$1" "$repo/agents/claude" "$claude_agents"
+  each_agent "$1" "$repo/agents/codex" "$codex_agents"
 }
 
 list_different() {
@@ -69,7 +83,7 @@ install() {
     exit 1
   fi
   each copy
-  echo "Installed. Open a new session to use the skills."
+  echo "Installed. Open a new session to use them."
 }
 
 case "${1:-}" in
