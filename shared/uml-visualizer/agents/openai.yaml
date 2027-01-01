@@ -1,0 +1,4 @@
+interface:
+  display_name: "UML Visualizer"
+  short_description: "Draw the types a change adds or alters"
+  default_prompt: "Use $uml-visualizer to draw a UML-style diagram of the types and functions this change adds, alters or removes."

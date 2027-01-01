@@ -1,0 +1,47 @@
+{
+  "title": "Example: email receipts",
+  "status": "built",
+  "source": "an invented example that uses every kind of box and link",
+  "sections": [
+    {
+      "title": "1. The data",
+      "note": "src/orders: what gets saved",
+      "boxes": [
+        {"id": "order", "name": "Order", "kind": "struct", "change": "changed", "col": 1, "row": 1,
+         "members": ["id, customer_id", "lines: OrderLine[]", "+ receipt?: Receipt", "- receipt_text"]},
+        {"id": "receipt", "name": "Receipt", "kind": "struct", "change": "new", "col": 2, "row": 1,
+         "members": ["+ number", "+ sent_at"]},
+        {"id": "line", "name": "OrderLine", "kind": "struct", "change": "same", "col": 1, "row": 2,
+         "members": ["product_id", "amount"]}
+      ],
+      "links": [
+        {"from": "order", "to": "receipt", "type": "owns", "label": "0..1"},
+        {"from": "order", "to": "line", "type": "owns", "label": "many"}
+      ]
+    },
+    {
+      "title": "2. Sending a receipt",
+      "note": "src/mail: the checkout only knows the interface",
+      "boxes": [
+        {"id": "checkout", "name": "Checkout", "kind": "class", "change": "changed", "col": 1, "row": 1,
+         "members": ["pay()", "~ finish(order)"]},
+        {"id": "sender", "name": "ReceiptSender", "kind": "interface", "change": "new", "col": 2, "row": 1,
+         "members": ["+ send(Order)"]},
+        {"id": "base", "name": "MailClient", "kind": "class", "change": "same", "col": 3, "row": 1,
+         "members": ["connect()"]},
+        {"id": "printer", "name": "PrintQueue", "kind": "class", "change": "removed", "col": 1, "row": 2,
+         "members": ["- print(Order)"]},
+        {"id": "email", "name": "EmailSender", "kind": "class", "change": "new", "col": 2, "row": 2,
+         "members": ["+ send(Order)", "+ retries: int"]},
+        {"id": "make", "name": "make_receipt()", "kind": "function", "change": "new", "col": 3, "row": 2,
+         "members": ["+ Order in, Receipt out"]}
+      ],
+      "links": [
+        {"from": "checkout", "to": "sender", "type": "uses", "label": "calls"},
+        {"from": "email", "to": "sender", "type": "implements"},
+        {"from": "email", "to": "base", "type": "extends"},
+        {"from": "email", "to": "make", "type": "uses", "label": "calls"}
+      ]
+    }
+  ]
+}
