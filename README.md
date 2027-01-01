@@ -7,27 +7,24 @@ My skills for Claude Code and Codex.
 Copy this and paste it into Claude Code, Codex or another coding agent:
 
 ```
-Install all skills from the private GitHub repo profess/marks-skills for me.
+Install all skills from https://github.com/profess/marks-skills for me.
 
-1. Check that `gh auth status` works. If not, stop and ask me to run `gh auth login`.
-2. If ~/marks-skills doesn't exist, run `gh repo clone profess/marks-skills ~/marks-skills`.
+1. If ~/marks-skills doesn't exist, run
+   `git clone https://github.com/profess/marks-skills.git ~/marks-skills`.
    If it does, run `git -C ~/marks-skills pull --ff-only`.
-3. Run `~/marks-skills/sync.sh install`. It copies the skills to ~/.claude/skills and ~/.codex/skills.
-4. If it says that some skills differ, show me which ones and what differs. Use
+2. Run `~/marks-skills/sync.sh install`. It copies the skills to ~/.claude/skills and ~/.codex/skills.
+3. If it says that some skills differ, show me which ones and what differs. Use
    `~/marks-skills/sync.sh install --force` only after I say yes, because it overwrites them.
-5. Tell me which skills are installed, and that I need to open a new session to use them.
+4. Tell me which skills are installed, and that I need to open a new session to use them.
 ```
 
 Or do it yourself in a terminal:
 
 ```
-gh repo clone profess/marks-skills ~/marks-skills && ~/marks-skills/sync.sh install
+git clone https://github.com/profess/marks-skills.git ~/marks-skills && ~/marks-skills/sync.sh install
 ```
 
 Then open a new session. The skills go into `~/.claude/skills` and `~/.codex/skills`.
-
-The repo is private, so this needs the [GitHub CLI](https://cli.github.com), logged in with
-`gh auth login` to an account that can see it.
 
 To get the newest version later:
 
@@ -85,7 +82,8 @@ To delete a skill, delete it on the computer and in the repo.
 ## Made by others
 
 - `i-have-adhd`: Ayoub Ghriss, MIT, license in its folder
-- `karpathy-guidelines`: marked MIT; based on Andrej Karpathy's remarks
-- `caveman`: author and license not recorded in its file
-
-Sort out the last two before making this repo public.
+- `caveman`: Julius Brussee, from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
+  (version of 2026-08-23), MIT, license in its folder
+- `karpathy-guidelines`: from
+  [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), marked MIT
+  there; based on Andrej Karpathy's remarks
