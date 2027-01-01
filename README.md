@@ -87,3 +87,8 @@ To delete a skill, delete it on the computer and in the repo.
 - `karpathy-guidelines`: from
   [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), marked MIT
   there; based on Andrej Karpathy's remarks
+
+## License
+
+[MIT](LICENSE) for everything except the skills listed under "Made by others", which keep their own
+licenses.
